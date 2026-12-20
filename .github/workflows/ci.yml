@@ -15,13 +15,13 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - name: Installer les bibliothèques
+      - name: Installer les bibliotheques
         run: pip install -r requirements.txt -r requirements-dev.txt
-      - name: Entraîner le modèle
+      - name: Entrainer le modele
         run: python entrainer_ci.py
       - name: Lancer les tests
         run: pytest test_ci.py -v
-      - name: Conserver le modèle
+      - name: Conserver le modele
         uses: actions/upload-artifact@v4
         with:
           name: modele
@@ -45,7 +45,7 @@ jobs:
           echo "IMAGE=ghcr.io/$OWNER/churn-api" >> "$GITHUB_ENV"
       - name: Construire l'image
         run: docker build -t $IMAGE:latest -t $IMAGE:${{ github.sha }} .
-      - name: Se connecter à GHCR
+      - name: Se connecter a GHCR
         if: github.ref == 'refs/heads/develop'
         uses: docker/login-action@v3
         with:

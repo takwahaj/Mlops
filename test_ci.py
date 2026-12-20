@@ -1,5 +1,5 @@
 import os
-# app.py lit MODEL_URI à l'import : on lui indique le dossier "model"
+# app.py lit MODEL_URI a l'import : on lui indique le dossier "model"
 os.environ["MODEL_URI"] = "model"
 
 from fastapi.testclient import TestClient
