@@ -4,4 +4,4 @@ metadata:
   name: churn-config
   namespace: churn
 data:
-  MODEL_URI: "modele_inexistant"
+  MODEL_URI: "model"
